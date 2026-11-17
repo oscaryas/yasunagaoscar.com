@@ -31,6 +31,7 @@ number starting at 999,999.
 | `/library/<category>/` | Card grid with status filters | `content/library.json` |
 | `/library/<category>/<item>/` | Notes page (only for items with a `note`) | `content/library.json` |
 | `/llm-test/` | Crawler test and Realistic SEO (lorem ipsum) | `views/llm-test.html` |
+| `/board/` | Conspiracy Board: drag images and text, tie red strings between pins. Saved in each visitor's browser; `public/board/board.json` (from "Save file") sets the starting board | `views/board.html`, `public/assets/board.js` |
 
 All pages share `views/layout.html` (nav, theme toggle, profile sidebar, footer) and `public/assets/site.css`.
 

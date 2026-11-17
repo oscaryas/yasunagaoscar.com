@@ -1,0 +1,33 @@
+<div class="bd" id="board" tabindex="-1">
+  <div class="bd-world">
+    <div class="bd-items"></div>
+    <svg class="bd-strings" width="1" height="1" aria-hidden="true"></svg>
+    <div class="bd-pins"></div>
+  </div>
+
+  <div class="bd-ui bd-bar" role="toolbar" aria-label="Board tools">
+    <button type="button" data-act="add-image" title="Add image (or paste / drop one)">+ Image</button>
+    <button type="button" data-act="add-text" title="Add text (or double-click the board)">+ Text</button>
+    <button type="button" data-act="add-sticky">+ Sticky</button>
+    <span class="bd-sep"></span>
+    <button type="button" data-act="undo" title="Undo (⌘Z)">↶</button>
+    <button type="button" data-act="redo" title="Redo (⇧⌘Z)">↷</button>
+    <span class="bd-sep"></span>
+    <button type="button" data-act="zoom-out" title="Zoom out">−</button>
+    <button type="button" data-act="zoom-reset" class="bd-zoom" title="Reset zoom">100%</button>
+    <button type="button" data-act="zoom-in" title="Zoom in">+</button>
+    <button type="button" data-act="fit" title="Fit everything on screen">Fit</button>
+    <span class="bd-sep"></span>
+    <button type="button" data-act="export" title="Download the board as a file">Save file</button>
+    <button type="button" data-act="import" title="Open a saved board file">Open file</button>
+    <button type="button" data-act="clear" title="Remove everything (undo with ⌘Z)">Clear</button>
+  </div>
+
+  <div class="bd-ui bd-bar bd-selbar" id="bd-selbar" role="toolbar" aria-label="Selected item" hidden></div>
+
+  <p class="bd-ui bd-help">Drag a <b>red pin</b> onto another item to tie a string · Shift-drag a pin to move it · Double-click to add or edit text · Drag the board to pan, pinch or ⌘-scroll to zoom · Saved in this browser</p>
+
+  <input type="file" id="bd-file-img" accept="image/*" multiple hidden>
+  <input type="file" id="bd-file-json" accept="application/json,.json" hidden>
+</div>
+<script src="/assets/board.js?v={{assetVersion}}"></script>

@@ -74,6 +74,7 @@ write("/research/", page("research", { title: "Research - Oscar Yasunaga", activ
 write("/publications/", page("redirect", { title: "Research - Oscar Yasunaga", active: "research", vars: { to: "/research/" } }).replace("<head>", '<head>\n<meta http-equiv="refresh" content="0; url=/research/">\n<link rel="canonical" href="/research/">'));
 urls.splice(urls.indexOf("/publications/"), 1);
 write("/teaching/", page("teaching", { title: "Teaching/Fieldbuilding - Oscar Yasunaga", active: "teaching" }));
+write("/board/", page("board", { title: "Conspiracy Board - Oscar Yasunaga", active: "board", bodyClass: "board-mode" }));
 write("/llm-test/", page("llm-test", { title: "LLM Test - Oscar Yasunaga", active: "llm-test" }));
 
 // Blog posts

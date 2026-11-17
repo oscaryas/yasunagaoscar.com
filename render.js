@@ -12,6 +12,7 @@ const NAV = [
   { href: "/teaching/", label: "Teaching/Fieldbuilding", key: "teaching" },
   { href: "/library/", label: "Library", key: "library" },
   { href: "/llm-test/", label: "LLM Test", key: "llm-test" },
+  { href: "/board/", label: "Conspiracy Board", key: "board" },
 ];
 
 const siteConfig = () => JSON.parse(fs.readFileSync(path.join(CONTENT, "site.json"), "utf8"));
@@ -60,7 +61,7 @@ function sidebarHtml() {
 const ASSET_VERSION = (() => {
   const crypto = require("crypto");
   const h = crypto.createHash("md5");
-  for (const f of ["site.css", "site.js"]) {
+  for (const f of ["site.css", "site.js", "board.js"]) {
     const fp = path.join(__dirname, "public", "assets", f);
     if (fs.existsSync(fp)) h.update(fs.readFileSync(fp));
   }
@@ -71,7 +72,7 @@ function renderPage(view, { title, description, active, bodyClass = "", vars = {
   const navLinks = NAV.map(
     (n) => `<li><a href="${n.href}"${n.key === active ? ' aria-current="page"' : ""}${n.external ? ' target="_blank" rel="noopener"' : ""}>${n.label}</a></li>`
   ).join("");
-  const content = fill(read(`${view}.html`), vars);
+  const content = fill(read(`${view}.html`), { assetVersion: ASSET_VERSION, ...vars });
   return fill(read("layout.html"), {
     title: esc(title),
     description: esc(description),
