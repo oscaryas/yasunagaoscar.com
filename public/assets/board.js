@@ -11,6 +11,16 @@
   const zoomBtn = vp.querySelector(".bd-zoom");
   const fileImg = document.getElementById("bd-file-img");
   const fileJson = document.getElementById("bd-file-json");
+  const mainBar = vp.querySelector(".bd-main");
+  const collapseBtn = mainBar.querySelector(".bd-collapse");
+  function setCollapsed(on) {
+    mainBar.classList.toggle("is-collapsed", on);
+    collapseBtn.textContent = on ? "☰" : "‹";
+    collapseBtn.title = on ? "Show the toolbar" : "Hide the toolbar";
+    collapseBtn.setAttribute("aria-expanded", String(!on));
+    try { localStorage.setItem("board-bar-collapsed", on ? "1" : ""); } catch {}
+  }
+  try { if (localStorage.getItem("board-bar-collapsed")) setCollapsed(true); } catch {}
 
   const TEXT_STYLES = [
     ["clip", "Clipping"], ["sticky", "Sticky"], ["card", "Index card"], ["marker", "Marker"],
@@ -112,8 +122,9 @@
     const v = view();
     world.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.s})`;
     world.style.setProperty("--inv", 1 / v.s);
+    // the grain layers scale only a little with zoom so they stay fine; the cork texture scales fully
     vp.style.backgroundPosition = `${v.x}px ${v.y}px`;
-    vp.style.backgroundSize = `${320 * v.s}px`;
+    vp.style.backgroundSize = `${180 * clamp(v.s, 0.6, 1.6)}px, ${180 * clamp(v.s, 0.6, 1.6)}px, ${320 * v.s}px`;
     zoomBtn.textContent = Math.round(v.s * 100) + "%";
   }
 
@@ -552,6 +563,7 @@
       case "zoom-out": zoomCenter(0.8); break;
       case "zoom-reset": zoomCenter(1 / view().s); break;
       case "fit": fit(); break;
+      case "collapse": setCollapsed(!mainBar.classList.contains("is-collapsed")); break;
       case "export": exportBoard(); break;
       case "import": fileJson.click(); break;
       case "clear":
