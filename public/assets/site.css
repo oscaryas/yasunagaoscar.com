@@ -317,6 +317,18 @@ a.card.poster:hover .poster-art { outline: 2px solid var(--accent); }
 .friends a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .friends a:hover { color: var(--accent); }
 
+/* ---------- About: updates (highlights and lowlights) ---------- */
+.prose .updates-h { margin: 44px 0 4px; }
+.prose .upd-kind {
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin: 22px 0 10px;
+}
+.updates { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.updates li { display: grid; grid-template-columns: 6.5em 1fr; gap: 14px; align-items: baseline; }
+.upd-date { font: 0.85rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); white-space: nowrap; }
+.upd-text { font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; }
+@media (max-width: 520px) { .updates li { grid-template-columns: 1fr; gap: 0; } }
+
 /* ---------- Board (/board/): corkboard with pins and red string ---------- */
 body.board-mode .profile, body.board-mode .site-foot { display: none; }
 body.board-mode .shell { display: block; max-width: none; padding: 0; margin: 0; }

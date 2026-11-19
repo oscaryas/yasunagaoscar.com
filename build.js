@@ -58,11 +58,9 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
 
 // About
-const posts = r.listPosts();
 write("/", page("about", {
   title: "Oscar Yasunaga", active: "about", bodyClass: "clean",
   vars: {
-    posts: r.postListHtml(posts), adPosts: r.adPostsHtml(posts),
     calendlyUrl: r.esc(site.calendlyUrl), contactEmail: r.esc(site.contactEmail),
   },
 }));
@@ -77,13 +75,6 @@ write("/teaching/", page("teaching", { title: "Teaching/Fieldbuilding - Oscar Ya
 write("/board/", page("board", { title: "Conspiracy Board - Oscar Yasunaga", active: "board", bodyClass: "board-mode" }));
 write("/llm-test/", page("llm-test", { title: "LLM Test - Oscar Yasunaga", active: "llm-test" }));
 
-// Blog posts
-for (const p of posts) {
-  write(`/posts/${p.slug}/`, page("post", {
-    title: `${p.title} - Oscar Yasunaga`, description: p.summary || DESC, active: "about",
-    vars: { title: r.esc(p.title), date: r.esc(p.date), body: md(p.body) },
-  }));
-}
 
 // Library
 const lib = r.loadLibrary();
